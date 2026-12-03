@@ -378,7 +378,7 @@ export const THEMES = {
       // redraw until there are at least 3 plots, so no farm is one big block
       let plots = [];
       for (let tries = 0; plots.length < 3 && tries < 50; tries++) {
-        plots = fieldPlots(rng, [x - 4.3, y - 4.3, x + 4.3, y + 4.3], 0, []);
+        plots = fieldPlots(rng, [x - 3.9, y - 3.9, x + 3.9, y + 3.9], 0, []);
       }
       return plots
         .map((box) => wobbly(rng, box, 0.3, 'fill="#000" fill-opacity="0.5"'))
