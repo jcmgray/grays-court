@@ -75,10 +75,12 @@ body {
   touch-action: manipulation;
 }
 
+/* on a phone the status bar's blur fades out a little below its safe area,
+   so the title starts a little further down, clear of it */
 .app {
   max-width: 560px;
   margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 16px 24px;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 24px;
 }
 
 header {
@@ -495,6 +497,29 @@ button:disabled {
 .toolbar button span {
   font-family: var(--emoji);
   font-size: 1.25rem;
+}
+
+/* how often a button has been used, as the share text counts it */
+.toolbar button {
+  position: relative;
+}
+
+.count {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  min-width: 1.1rem;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.1rem;
+}
+
+.count[hidden] {
+  display: none;
 }
 
 #auto[aria-pressed="true"] {

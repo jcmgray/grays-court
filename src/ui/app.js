@@ -125,7 +125,18 @@ function display() {
   return play.map((v, i) => (implied[i] ? ROAD : v));
 }
 
+// how often undo, tip and check have been used, as the share text counts
+// them, in a little badge on each button
+function showUsed() {
+  for (const [id, n] of [["undo", used.undos], ["tip", used.tips], ["check", used.checks]]) {
+    const count = $(id).querySelector(".count");
+    count.textContent = n;
+    count.hidden = !n;
+  }
+}
+
 function draw() {
+  showUsed();
   const disp = display();
   renderer.render({
     board,
@@ -374,6 +385,7 @@ function check() {
   solution ??= findSolutions(board, 1)[0];
   const wrong = mistakes(board, play, solution);
   used.checks++;
+  showUsed();
   clearHints();
   // just says whether anything is wrong, not where
   toast(wrong.length === 0 ? "all looks right!" : "something's wrong...");
